@@ -6,13 +6,21 @@ Procedurline tackles both of these challenges using its *data scoping system*, c
 
 Scope keys can be in one of two states: *valid*, or *invalid*. A scope key can be either invalidated by itself (using `DataScopeKey.Invalidate()`), or is automatically invalidated once one of the data scopes it's registered one gets invalidated (using `DataScope.Invalidate()`). Data scopes, while having the ability to be invalidated, do not have a valid/invalid state. Their invalidation only causes their currently registered keys to become invalidated, keys which are registered after the invalidation are not considered invalid.
 
+## TLDR
+- Scope keys represent a collection of data scopes they are registered on, you can register new keys on a scope using `DataScope.RegisterKey`
+- Data scopes can be "transparent" - transparent scopes are not considered when checking for scope key equivalence
+- Scope keys act like cache keys - if an object has an equivalent scope key to some cached object, the cached data will be utilized
+- You can invalidate both data scopes and scope keys - invalidating a data scope will invalidate all keys it is registered on
+- Registrar invalidation is a special kind of invalidation which does not discard cached data
+- Usually, you would create a scope you then register on all target objects whose data you will modify, which you can then invalidate once you change the way you process that data
+
 ## Primitive interfaces
 - `IScopedObject`: represents an object which belongs to a certain set of data scopes. Not all "things" as referred to above have to implement this interface, this interface is mostly used to represent that the object is itself aware of which scopes it belongs to, and is capable of registering them on a given scope key. `DataScopeKey` implements this interface.
 - `IScopeRegistrar<T>`: represents an external third party capable of assigning objects (also known as "targets") the set of scopes they belong to. They are the more commonly used method to assign and register an object's scope. Procedurline provides the `ScopedObjectRegistrar<T>` singleton which implements a naive scope registrar which proxies to `IScopedObject` if the target implements the interface.
 - `IScopedInvalidatable`: represents something capable of being invalidated. **This interface is intended to be implemented by SOURCES of invalidation, not to provide the ability to manually override a normal object's invalidation mechanism! Doing so WILL cause undefined behavior, as e.g. caches WILL NOT detect the invalidation, causing them to desync!** As such, only `DataScope` and `DataScopeKey` implement this interface in Procedurline's code.
 
 ## Data Scopes
-`DataScope` instances encapsulate a scope `DataScopeKey` instances can be registered on. They keep track of a collection of all scope keys which are registered on them (valid or invalid), and provide mechanisms to invalidate them. For debugging purposes, scopes can be named, but this isn't required - anonymous scopes (created by passing `null` as their name) are allowed as well.
+`DataScope` instances encapsulate a scope `DataScopeKey` instances can be registered on. They keep track of a collection of all scope keys which are registered on them (valid or invalid), and provide mechanisms to invalidate them. You can register a key on them using `DataScope.RegisterKey`. For debugging purposes, scopes can be named, but this isn't required - anonymous scopes (created by passing `null` as their name) are allowed as well.
 
 Data scopes can be *transparent* by setting `DataScope.Transparent`. Transparent data scopes still allow for key registration and invalidation as usual, and are present in a scope key's set of scopes. However, they are not taken into consideration when comparing keys for equality, and they do not show up in any debug output. As such, special care has to be taken when utilizing them that their presence does not change the way data is processed.
 
