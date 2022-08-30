@@ -1,6 +1,6 @@
 - [Home](Home)
 - [Utils](Utils)
-- Debug Commands
+- [Debug Commands](Debug-Commands)
 
 ## Data Handling
 - [Scoping](Data-Scoping)
