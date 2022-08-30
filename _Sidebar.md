@@ -3,12 +3,15 @@
 - [Debug Commands](Debug-Commands)
 
 ## Data Handling
-- [Scoping](Data-Scoping)
-- Caching
-- Processing
+- [Data Scoping](Data-Scoping)
+- Data Caching
+- Data Processing
 
 ## Textures
-- **TODO**
+- Texture Data
+- Texture Ownership
+- Texture Cache
+- Texture Partitioning
 
 ## Sprites
 - **TODO**
