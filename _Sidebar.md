@@ -4,14 +4,14 @@
 
 ## Data Handling
 - [Data Scoping](Data-Scoping)
-- Data Caching
-- Data Processing
+- [Data Caching](Data-Caching)
+- [Data Processing](Data-Processing)
 
 ## Textures
-- Texture Data
-- Texture Ownership
-- Texture Cache
-- Texture Partitioning
+- [Texture Data](Texture-Data)
+- [Texture Ownership](Texture-Ownership)
+- [Texture Cache](Texture-Cache)
+- [Texture Partitioning](Texture-Partitioning)
 
 ## Sprites
 - **TODO**
