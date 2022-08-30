@@ -1,5 +1,5 @@
 - [Home](Home)
-- Utils
+- [Utils](Utils)
 - Debug Commands
 
 ## Data Handling
