@@ -16,4 +16,4 @@ Provides helper methods which make dealing with async methods easier:
 - `.ContinueWithOrInvoke`: adds a continuation handler to a task, but also immediately invokes the handler if the task already finished. Makes sure the handler is only called once
 - `.OrCancelled`: creates a new task which finishes either when the original task finishes, or when the given `CancellationToken` gets cancelled. This can be used to abort awaiting of a given long-running task.
 - `.WrapResult`: returns a new task which returns the result of the original task after applying a wrapper function.
-- `.WrapAsync`: returns an `IAsyncDataProcessor` which wraps a synchronous `IDataProcessor`. This creates an instance of (`AsyncProcessorWrapper`)[Data-Utils#AsyncProcessorWrapper]
+- `.WrapAsync`: returns an `IAsyncDataProcessor` which wraps a synchronous `IDataProcessor`. This creates an instance of [`AsyncProcessorWrapper`](Data-Utils#AsyncProcessorWrapper)
