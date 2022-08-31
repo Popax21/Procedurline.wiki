@@ -8,11 +8,11 @@ Scope keys can be in one of two states: *valid*, or *invalid*. A scope key can b
 
 ## TLDR
 - Scope keys represent a collection of data scopes they are registered on, you can register new keys on a scope using `DataScope.RegisterKey`
+- Scope keys act like cache keys - if an object has a scope key which is equivalent to some cached object's, the cached data will be utilized
 - Data scopes can be "transparent" - transparent scopes are not considered when checking for scope key equivalence
-- Scope keys act like cache keys - if an object has an equivalent scope key to some cached object, the cached data will be utilized
 - You can invalidate both data scopes and scope keys - invalidating a data scope will invalidate all keys it is registered on
 - Registrar invalidation is a special kind of invalidation which does not discard cached data
-- Usually, you would create a scope you then register on all target objects whose data you will modify, which you can then invalidate once you change the way you process that data
+- Usually, you would create a scope you then register all target objects whose data you will modify on, which you can then invalidate once you change the way you process that data
 
 ## Primitive interfaces
 - `IScopedObject`: represents an object which belongs to a certain set of data scopes. Not all "things" as referred to above have to implement this interface, this interface is mostly used to represent that the object is itself aware of which scopes it belongs to, and is capable of registering them on a given scope key. `DataScopeKey` implements this interface.
