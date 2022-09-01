@@ -17,3 +17,6 @@ Provides helper methods which make dealing with async methods easier:
 - `.OrCancelled`: creates a new task which finishes either when the original task finishes, or when the given `CancellationToken` gets cancelled. This can be used to abort awaiting of a given long-running task.
 - `.WrapResult`: returns a new task which returns the result of the original task after applying a wrapper function.
 - `.WrapAsync`: returns an `IAsyncDataProcessor<T, I, D>` which wraps a synchronous `IDataProcessor<T, I, D>`. This creates an instance of [`AsyncProcessorWrapper<T, I, D>`](Data-Utils#asyncprocessorwrappert-i-d)
+
+## GlobalManager
+A `GameComponent` which deals with miscellaneous tasks, like invalidating the default scopes. It can be accessed using `ProcedurlineModule.GlobalManager`
