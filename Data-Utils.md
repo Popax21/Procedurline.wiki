@@ -1,17 +1,17 @@
 ## `Composite(Async)DataProcessor<T, I, D>`
-Implements an `I(Async)DataProcessor<T, I, D> which combines a list of other data processors by invoking them in a row and chaining their results. Processors can be added using `AddProcessor`, and are invoked in increasing value of their `order` parameter.
+Implements an [`I(Async)DataProcessor<T, I, D>`](Data-Processing) which combines a list of other data processors by invoking them in a row and chaining their results. Processors can be added using `AddProcessor`, and are invoked in increasing value of their `order` parameter.
 
 ## `Delegate(Async)DataProcessor<T, I, D>`
-Implements an `I(Async)DataProcessor<T, I, D>` which simply invokes a set of delegates it's given. Does nothing if `null` is used instead of a delegate.
+Implements an [`I(Async)DataProcessor<T, I, D>`](Data-Processing) which simply invokes a set of delegates it's given. Does nothing if `null` is used instead of a delegate.
 
 ## `ConstantDataProcessor<T, I, D>`
-Implements an `IDataProcessor<T, I, D>` which replaces any data with a constant value. Optionally disposes the old data if it implements `IDisposable`.
+Implements an [`IDataProcessor<T, I, D>`](Data-Processing) which replaces any data with a constant value. Optionally disposes the old data if it implements `IDisposable`.
 
 ## `(Async)DataProcessorFilter<T, I, D>`
-Implements an `I(Async)DataProcessor<T, I, D>` which proxies to another processor if a given filter function returns `true`, otherwise does nothing. Can be used to filter out what targets a processor should affect.
+Implements an [`I(Async)DataProcessor<T, I, D>`](Data-Processing) which proxies to another processor if a given filter function returns `true`, otherwise does nothing. Can be used to filter out what targets a processor should affect.
 
 ## `AsyncProcessorWrapper<T, I, D>`
-Implements an `IAsyncDataProcessor<T, I, D>` which wraps a synchronous `IDataProcessor<T, I, D>`
+Implements an [`IAsyncDataProcessor<T, I, D>`](Data-Processing) which wraps a synchronous [`IDataProcessor<T, I, D>`](Data-Processing)
 
 ## `ScopedObjectRegistrar<T>`
 A singleton which implements an [`IScopeRegistrar<T>`](Data-Scoping#primitive-interfaces) which calls `IScopedObject.RegisterScopes` if the target implements this interface.
@@ -21,6 +21,6 @@ An abstract [`IScopeRegistrar<T>`](Data-Scoping#primitive-interfaces) implementa
 
 When `MuxIndex` (the property holding the currently active multiplexer index) gets assigned, it invalidates the `mux` scope's registrars, which causes all keys to be re-registered on the new index scope. An index scope can be invalidated if that specific index will be treated differently in the future.
 
-`(Async)DataProcessorMultiplexer<T, I, D>` are implementations of this class which multiplex between different `I(Async)DataProcessor<T, I, D>`s. They also allow one to change an index's processor at runtime. When a processor index is set to `null`, it will not do anything.
+`(Async)DataProcessorMultiplexer<T, I, D>` are implementations of this class which multiplex between different [`I(Async)DataProcessor<T, I, D>`](Data-Processing)s. They also allow one to change an index's processor at runtime. When a processor index is set to `null`, it will not do anything.
 
 Another implementation of the class is [`SpriteMultiplexer`](Sprite-Utils#spritemultiplexer]
