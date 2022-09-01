@@ -12,6 +12,7 @@
 - [Texture Ownership](Texture-Ownership)
 - [Texture Cache](Texture-Cache)
 - [Texture Partitioning](Texture-Partitioning)
+- [Texture Utils](Texture-Utils)
 
 ## Sprites
 - **TODO**
