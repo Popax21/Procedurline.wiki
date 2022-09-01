@@ -17,7 +17,12 @@ Implements an [`IAsyncDataProcessor<T, I, D>`](Data-Processing) which wraps a sy
 A singleton which implements an [`IScopeRegistrar<T>`](Data-Scoping#primitive-interfaces) which calls [`IScopedObject.RegisterScopes`](Data-Scoping#primitive-interfaces) if the target implements this interface.
 
 ## `DataCache<T, D>`
-The base caching class of Procedurline. Allows one to cache data of type `D` associated with a target of type `T`, keyed using `DataScopeKey`s create
+The base caching class of Procedurline. Allows one to cache so called "scoped data" of type `D`, which is associated with a target of type `T`, and whose scope keys are registered using a given [`IScopeRegistrar<T>`](Data-Scoping#primitive-interfaces) instance. The scoped data can be retrieved using the `GetScopedData` method, and is automatically disposed once the associated key becomes invalid. It's possible to provide a custom key factory method by overwriting `CreateKey`, which can be used to use custom `DataScopeKey` subclasses.
+
+When `GetScopedData` is given a scope key as an argument, it will also register all scopes it belongs to on the scope key used for caching using `DataScopeKey.RegisterScopes`. The intended use case of this mechanism is to account for the fact that the original data which was used to derive the cached data could have been processed before as well, like it would be the case if a cache is inserted as part of a bigger processor chain. As such, when providing a key which has scopes accounting for the validity of this original data, the cache will handle an invalidation of this original data the same as it would an invalidation of the cached data, ensuring no stale data remains in the cache.
+
+`(Async)DataProcessorCache<T, I, D>` are subclasses which cache a specific [`I(Async)DataProcessor<T, I, D>`](Data-Processing) instance. [`SpriteAnimationCache`](Sprite-Utils#spriteanimationcache) is an implementation which specializes in caching sprite animations.
+
 ## `DataScopeMultiplexer<T>`
 An abstract [`IScopeRegistrar<T>`](Data-Scoping#primitive-interfaces) implementation which can be used to efficiently multiplex between different ways of treating data on the fly. It works by creating one transparent "mux" scope, and a non-transparent "index" scope for every valid multiplexing index. It then registers both the global `mux` scope and the index scope corresponding to the currently active index on the key.
 
