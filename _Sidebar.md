@@ -15,6 +15,7 @@
 ## Sprites
 - [Sprite Handling](Sprite-Handling)
 - [Custom Sprites](Custom-Sprites)
+- [Sprite Utils](Sprites-Utils)
 
 ## Miscellaneous
 - [Player Handling](Player-Handling)
