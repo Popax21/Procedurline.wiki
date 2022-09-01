@@ -8,10 +8,8 @@
 - [Data Utils](Data-Utils)
 
 ## Textures
-- [Texture Data](Texture-Data)
-- [Texture Ownership](Texture-Ownership)
-- [Texture Cache](Texture-Cache)
-- [Texture Partitioning](Texture-Partitioning)
+- [Texture Handling](Texture-Handling)
+- [Texture Data Cache](Texture-Data-Cache)
 - [Texture Utils](Texture-Utils)
 
 ## Sprites
