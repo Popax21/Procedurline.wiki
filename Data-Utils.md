@@ -14,8 +14,10 @@ Implements an [`I(Async)DataProcessor<T, I, D>`](Data-Processing) which proxies 
 Implements an [`IAsyncDataProcessor<T, I, D>`](Data-Processing) which wraps a synchronous [`IDataProcessor<T, I, D>`](Data-Processing)
 
 ## `ScopedObjectRegistrar<T>`
-A singleton which implements an [`IScopeRegistrar<T>`](Data-Scoping#primitive-interfaces) which calls `IScopedObject.RegisterScopes` if the target implements this interface.
+A singleton which implements an [`IScopeRegistrar<T>`](Data-Scoping#primitive-interfaces) which calls [`IScopedObject.RegisterScopes`](Data-Scoping#primitive-interfaces) if the target implements this interface.
 
+## `DataCache<T, D>`
+The base caching class of Procedurline. Allows one to cache data of type `D` associated with a target of type `T`, keyed using `DataScopeKey`s create
 ## `DataScopeMultiplexer<T>`
 An abstract [`IScopeRegistrar<T>`](Data-Scoping#primitive-interfaces) implementation which can be used to efficiently multiplex between different ways of treating data on the fly. It works by creating one transparent "mux" scope, and a non-transparent "index" scope for every valid multiplexing index. It then registers both the global `mux` scope and the index scope corresponding to the currently active index on the key.
 
@@ -23,4 +25,4 @@ When `MuxIndex` (the property holding the currently active multiplexer index) ge
 
 `(Async)DataProcessorMultiplexer<T, I, D>` are implementations of this class which multiplex between different [`I(Async)DataProcessor<T, I, D>`](Data-Processing)s. They also allow one to change an index's processor at runtime. When a processor index is set to `null`, it will not do anything.
 
-Another implementation of the class is [`SpriteMultiplexer`](Sprite-Utils#spritemultiplexer]
+Another implementation of the class is [`SpriteMultiplexer`](Sprite-Utils#spritemultiplexer).
