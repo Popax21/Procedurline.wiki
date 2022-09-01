@@ -16,4 +16,4 @@ Implements an `IAsyncDataProcessor<T, I, D>` which wraps a synchronous `IDataPro
 ## `ScopedObjectRegistrar<T>`
 A singleton which implements an `IScopeRegistrar<T>` which calls `IScopedObject.RegisterScopes` if the target implements this interface.
 
-## `
+## `DataScopeMultiplexer<T>`
