@@ -8,19 +8,24 @@ See: [Data Scoping](Data-Scoping)
 ## `pl_texscopes`
 Lists all texture scopes
 
-See: [Texture Ownership](Texture-Ownership)
+See: [Texture Handling](Texture-Handling)
 
 ## `pl_dumptexs [path]`
 Lists all textures which are in the texture scope with given path. Default: `/GLOBAL/`
 
-See: [Texture Ownership](Texture-Ownership)
+See: [Texture Handling](Texture-Handling)
 
 ## `pl_texcache`
 Displays information about the texture cache's current state.
 
-See: [Texture Cache](Texture-Cache)
+See: [Texture Data Cache](Texture-Data-Cache)
 
 ## `pl_evicttex`
 Evicts all textures currently in the texture cache.
 
-See: [Texture Cache](Texture-Cache)
+See: [Texture Data Cache](Texture-Data-Cache)
+
+## `pl_dbgsprites`
+Shows a debug overlay for all sprites with associated `SpriteHandler`s.
+
+See: [Sprite Handling](Sprite-Handling)
