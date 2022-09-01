@@ -13,7 +13,7 @@
 - [Texture Utils](Texture-Utils)
 
 ## Sprites
-- [Sprite Processing](Sprite-Processing)
+- [Sprite Handling](Sprite-Handling)
 - [Custom Sprites](Custom-Sprites)
 
 ## Miscellaneous
