@@ -14,6 +14,13 @@ Implements an `I(Async)DataProcessor<T, I, D>` which proxies to another processo
 Implements an `IAsyncDataProcessor<T, I, D>` which wraps a synchronous `IDataProcessor<T, I, D>`
 
 ## `ScopedObjectRegistrar<T>`
-A singleton which implements an `IScopeRegistrar<T>` which calls `IScopedObject.RegisterScopes` if the target implements this interface.
+A singleton which implements an [`IScopeRegistrar<T>`](Data-Scoping#primitive-interfaces) which calls `IScopedObject.RegisterScopes` if the target implements this interface.
 
 ## `DataScopeMultiplexer<T>`
+An abstract [`IScopeRegistrar<T>`](Data-Scoping#primitive-interfaces) implementation which can be used to efficiently multiplex between different ways of treating data on the fly. It works by creating one transparent "mux" scope, and a non-transparent "index" scope for every valid multiplexing index. It then registers both the global `mux` scope and the index scope corresponding to the currently active index on the key.
+
+When `MuxIndex` (the property holding the currently active multiplexer index) gets assigned, it invalidates the `mux` scope's registrars, which causes all keys to be re-registered on the new index scope. An index scope can be invalidated if that specific index will be treated differently in the future.
+
+`(Async)DataProcessorMultiplexer<T, I, D>` are implementations of this class which multiplex between different `I(Async)DataProcessor<T, I, D>`s. They also allow one to change an index's processor at runtime. When a processor index is set to `null`, it will not do anything.
+
+Another implementation of the class is [`SpriteMultiplexer`](Sprite-Utils#spritemultiplexer]
