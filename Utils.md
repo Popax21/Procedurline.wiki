@@ -18,7 +18,10 @@ Provides helper methods which make dealing with async methods easier:
 - `.WrapResult`: returns a new task which returns the result of the original task after applying a wrapper function.
 - `.WrapAsync`: returns an `IAsyncDataProcessor<T, I, D>` which wraps a synchronous `IDataProcessor<T, I, D>`. This creates an instance of [`AsyncProcessorWrapper<T, I, D>`](Data-Utils#asyncprocessorwrappert-i-d)
 
-## GlobalManager
+## `GlobalManager`
 A `GameComponent` which deals with miscellaneous tasks, like invalidating default scopes. It can be accessed using `ProcedurlineModule.GlobalManager`.
 - `GlobalManager.MainThreadTaskFactory/Scheduler`: a task factory / scheduler which runs its tasks on the main thread. Scheduled tasks are run at the beginning of `Engine.Update`. When created with the `GlobalManager.ForceQueue` task creation flag, the task won't be immediately executed when the current thread is the main thread, and instead will be forcibly queued to run during the next task execution run.
 - `GlobalManager.BlockEngineOnTask()`: prevents the engine from updating or rendering as long as the given task hasn't finished execution yet. This effectively NOPs out both `Engine.Update` and `Engine.Draw`, resulting in something like a lag frame. The intended purpose is to replace `Task.Wait` for the main thread, as this prevents deadlocks because the `MainThreadHelper` and the `MainThreadTaskScheduler` will still execute tasks.
+
+## `GCCallback`
+A helper class which calls a callback every time a garbage collector generation occurs.
