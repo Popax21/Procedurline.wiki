@@ -1,5 +1,8 @@
 Procedurline has some utility classes and functionality whose purpose is to make the code more clean and easier to write. Most of these are in the `Misc` code folder.
 
+## `ColorUtils`
+Contains helper methods useful for dealing with colors and their manipulation. This is mostly achieved using color matrices, and this class contains methods to calculate / manipulate them.
+
 ## `VoidBox`
 An empty struct with equality operators which always return false. Used to NOP out generic type arguments.
 
