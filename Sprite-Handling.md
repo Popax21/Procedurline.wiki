@@ -1,11 +1,15 @@
-Procedural modification of sprites is one of the primary goals Procedurline was designed for. As such, it provides a lot of different flexible ways sprite processing can be performed. Fundamentally, there are two distinct kinds of sprite processing:
+Procedural modification of sprites is one of the primary goals Procedurline was designed for. As such, it provides a lot of different flexible ways sprite processing can be performed.
+
+Fundamentally, sprite (animation) processing focuses on passing sprite animations through a [data processor](Data-Processing) before they get displayed. This gives processors the ability to modify all animation frames, in addition to all metadata. There are two distinct kinds of sprite processing:
 - *static* processing: processing with the end goal of creating a new, separate `Sprite` instance which can then be used instead of loading them from disk. This method of processing is used for e.g. custom game element sprites.
 - *dynamic* processing: processing which targets already existing sprites with the goal of modifying what is shown on screen. They don't create new `Sprite` instances, and one can target every sprite in the game. This method of processing is used for e.g. skinmods.
 
 Static sprite processing takes the form of [custom sprites](Custom-Sprites), while dynamic processing is achieved using the global sprite animation mixer (`DynamicAnimationMixer`) and animation processor (`DynamicAnimationProcessor`) contained in the `SpriteManager` (accessed using `ProcedurlineModule.SpriteManager`).
 
 ## Sprite IDs
-**TODO**
+To properly track sprites, Procedurline needs to assign each sprite a so called *sprite ID*. Each sprite should have an ID representing what "it is", like e.g. a player sprite. This ID shouldn't be unique though - multiple instances of the same sprite underlying sprite should have the same ID. It is then used when caching sprite animations, which are only cached for all sprites with a particular ID (this is achieved using [`SpriteScopeKey`s](Sprite-Utils#spritescopekey). As such, animation processors / mixers don't have to worry about accidentally polluting another sprite's animation cache when only targeting a single specific sprite ID - all sprite IDs effectively behave like they have their own animation cache.
+
+For sprites created from `SpriteBank`s, Procedurline uses the sprite ID used to create the sprite, which is also tracked across sprite clones / copies. Custom sprites can specify an arbitrary sprite ID for themselves. A sprite's sprite ID can be obtained using `SpriteManager.GetSpriteID`. If a sprite doesn't have an ID, it will be ignored by Procedurline, and can't be assigned a `SpriteHandler`.
 
 ## `SpriteAnimationData`
 `SpriteAnimationData` is to `Sprite.Animation` what [`TextureData`](Texture-Handling#texturedata) is to actual textures. Instances of it contain an array of `TextureData` instances as frames, in addition to animation metadata. The sprite manager contains methods to convert a `SpriteAnimationData` instance to and from a `Sprite.Animation`.
@@ -21,6 +25,3 @@ Procedurline automatically attaches a sprite handler to all sprites in the scene
 The entry point to dynamic animation processing is the `DynamicAnimationMixer`, which is [`CompositeAsyncDataProcessor<Sprite, string, Sprite.Animation>`](Data-Utils#compositeasyncdataprocessort-i-d). Every animation displayed by a sprite with an attached `SpriteHandler` first gets passed through this animation mixer. As such, you can modify all sprite animations in the game from here. Procedurline automatically registers default scopes (including `$DYNAMIC`) on all keys passing through this mixer.
 
 Procedurline also invokes the `DynamicAnimationProcessor` at `order=0`, by registering a wrapped [`SpriteAnimationDataProcessor`](Sprite-Utils#spriteanimationdataprocessor). It obtains the current animation's `SpriteAnimationData`, passes it through the processor, and then, if the data was modified, creates a new animation using the modified data, which is then used for all further animation mixers. This created sprite animation is separately cached in a special [`SpriteAnimationCache`](Sprite-Utils#spriteanimationcache), whose texture scope is `/GLOBAL/DYNANIMCACHE`, and is accessible using the `DynamicAnimationCache` field.
-
-
-**TODO**
