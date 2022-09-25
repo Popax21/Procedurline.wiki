@@ -12,3 +12,11 @@ This processor will be called every frame, and as such isn't given a scope key, 
 
 ## `HairNodeProcessor`
 This `CompositeDataProcessor<PlayerHair, int, PlayerHairNodeData>` allows one to modify the attributes of a hair node, like color, scale and texture, before it is rendered.
+
+This processor will be called every frame, and as such isn't given a scope key, **though do not rely on this behavior, and ensure that if a [`ScopeKey`](Data-Scoping) were to be given, it would be properly handled!**
+
+## Player animation metadata
+In contrast to other sprites, `PlayerSprite`s also have some metadata attached to every frame of their animations, like if it has hair, or the Y coordinate offset at which grabbed objects should be positioned. To properly deal with this metadata, Procedurline contains a subclass of `Sprite.Animation` called `PlayerSpriteAnimation`, and a subclass of `SpriteAnimationData` called `PlayerSpriteAnimationData`. These classes contain an additional array of `PlayerSpriteAnimationFrameData` structures, which contain all the metadata for a specific frame. Getting the animation data, and creating animations from these classes will result in an instance of the respective other class, containing the same metadata.
+
+The `PlayerManager` then replaces all `Sprite.Animation`s of `PlayerSprite`s after construction with `PlayerSpriteAnimation` instances (warning if a conflict with another mod was detected), and using the data it stores when possible. As such, e.g. [dynamic sprite processors](Sprite-Handling) are able to access and modify the animation's metadata by checking if the sprite animation data is an instance of `PlayerSpriteAnimationData`.
+
