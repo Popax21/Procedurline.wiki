@@ -8,3 +8,7 @@ An `IDataProcessor<Sprite, string, SpriteAnimationData>` which applies a [color 
 An `IAsyncDataProcessor<Sprite, string, SpriteAnimationData>` which either overlays a single texture, or another animation over all frames of the animation.
 
 ## `SpriteMultiplexer`
+An `IDataProcessor<Sprite, string, Sprite.Animation>` which uses a [`DataScopeMultiplexer<Sprite>`](Data-Utils#datascopemultiplexert) to select which sprite's animations should be utilized. Can be used to switch between different sprites at runtime.
+
+## `SpriteUtils`
+Contains various miscellaneous helper methods which can be used to access and modify sprites.
