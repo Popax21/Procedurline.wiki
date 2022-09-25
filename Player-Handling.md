@@ -20,3 +20,4 @@ In contrast to other sprites, `PlayerSprite`s also have some metadata attached t
 
 The `PlayerManager` then replaces all `Sprite.Animation`s of `PlayerSprite`s after construction with `PlayerSpriteAnimation` instances (warning if a conflict with another mod was detected), and using the data it stores when possible. As such, e.g. [dynamic sprite processors](Sprite-Handling) are able to access and modify the animation's metadata by checking if the sprite animation data is an instance of `PlayerSpriteAnimationData`.
 
+For custom sprite animations which wish to modify this data as well, Procedurline provides the `IPlayerSpriteAnimation` interface. If this interface is implemented by a `Sprite.Animation` instance, Procedurline will utilize it to obtain the animation's metadata. This same interface can also be implemented by `SpriteAnimationData` subclasses to be utilized during sprite animation creation.
