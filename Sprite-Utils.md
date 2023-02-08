@@ -1,5 +1,5 @@
 ## `SpriteAnimationDataProcessor`
-An `IAsyncDataProcessor<Sprite, string, Sprite.Animation>` which wraps an `IAsyncDataProcessor<Sprite, string, SpriteAnimationData>` by getting an animation's original data, and creating a new animation in a texture scope determined using a callback using the processed data. This can be used if one wishes to process frames as [`TextureData`](Texture-Handling#TextureData) instances instead of `MTexture`s.
+An `IAsyncDataProcessor<Sprite, string, Sprite.Animation>` which wraps an `IAsyncDataProcessor<Sprite, string, SpriteAnimationData>`. It gets an animation's original data, and creates a new animation using the processed data (if modified) in a texture scope through a callback. This can be used if one wishes to process animation frames as [`TextureData`](Texture-Handling#TextureData) instances instead of raw `MTexture`s.
 
 ## `SpriteColorMatrixProcessor`
 An `IDataProcessor<Sprite, string, SpriteAnimationData>` which applies a [color matrix](Utils) to all pixels contained in the animation data. Can be used in combination with recolor matrices (which can be calculated using [`ColorUtils`](Utils#ColorUtils)) to easily recolor a sprite.
