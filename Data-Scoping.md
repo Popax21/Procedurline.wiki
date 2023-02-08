@@ -1,5 +1,5 @@
 One of the biggest design challenges which Procedurline's (re-)design had to tackle was caching. To be more precise, this is referring to the following aspects:
-- **cache keying**: when cached data can be utilized instead of having to execute the expensive operation which is cached
+- **cache keying**: when cached data can be utilized, and when the expensive cached operation has to be executed
 - **cache invalidation**: when cached data should be discarded from the cache, as e.g. the original data might have changed
 
 Procedurline tackles both of these challenges using its *data scoping system*, consisting of *data scopes* (represented using the `DataScope` class in code) and *data scope keys* (`DataScopeKey`). A data scope is an named or anonymous abstract collection of "things" something can belong to. For example, there is a scope all player-related things belong to (`$PLAYER`), one all sprites belong to (`$SPRITE`), and a global scope everything belongs to (`$GLOBAL`). "Things" belong to a respective subset of all scopes, which are represented by them being "registered" on data scope key instances.
